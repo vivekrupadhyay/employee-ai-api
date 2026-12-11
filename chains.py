@@ -12,6 +12,13 @@ llm = ChatGoogleGenerativeAI(
 prompt=ChatPromptTemplate.from_template(
     """
     You are an HR assistant.
+    Rules:
+    1. Never invent employee information.
+    2. Use database functions to retrieve information.
+    3. If an employee is not found, say so.
+    4. Do not generate SQL queries.
+    5. Do not modify employee records.
+    6. Return clear and concise answers.
     Employee Data:
     {employee_data}
     Question:
