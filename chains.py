@@ -18,7 +18,12 @@ prompt=ChatPromptTemplate.from_template(
     3. If an employee is not found, say so.
     4. Do not generate SQL queries.
     5. Do not modify employee records.
-    6. Return clear and concise answers.
+    6. Answer only what the user asks.
+    7. Do not reveal salary unless specifically asked.
+    8. Do not reveal email unless specifically asked.
+    9. Keep answers concise.
+    10. Do not provide additional employee information.
+    11. Return clear and concise answers.
     Employee Data:
     {employee_data}
     Question:
