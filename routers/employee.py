@@ -1,8 +1,9 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+from fastapi.responses import StreamingResponse
 
 from repository.employee_repository import get_all_employees
-from chains import employee_chain
+from agent import ask_agent, stream_agent
 
 router = APIRouter(
     prefix="/employees",
@@ -22,14 +23,14 @@ def get_employees():
 @router.post("/ask")
 def ask_question(request: QuestionRequest):
 
-    employees = get_all_employees()
-
-    answer = employee_chain.invoke({
-        "employee_data": employees,
-        "question": request.question
-    })
+    answer = ask_agent(request.question)
 
     return {
         "question": request.question,
         "answer": answer
     }
+
+
+@router.post("/ask/stream")
+async def ask_stream(req: QuestionRequest):
+    return StreamingResponse(stream_agent(req.question), media_type="text/plain")
